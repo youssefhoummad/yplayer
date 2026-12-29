@@ -4455,7 +4455,7 @@ dependencies = [
 
 [[package]]
 name = "yplayer"
-version = "0.9.59"
+version = "0.0.1"
 dependencies = [
  "ab_glyph",
  "arboard",

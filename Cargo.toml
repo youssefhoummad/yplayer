@@ -1,6 +1,6 @@
 [package]
 name = "yplayer"
-version = "0.9.59"
+version = "0.0.1"
 edition = "2021"
 description = "yPlayer - a Rust port of Vela Player 3 (Qt/QML + libVLC). Ontwerp: Juxtopposed"
 
