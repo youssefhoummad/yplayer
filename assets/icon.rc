@@ -1,0 +1,3 @@
+// The program's icon, her artwork: the frames in yplayer.ico become the exe's own icon resource (Explorer, the
+// taskbar and Alt-Tab read it), and the window asks for the same resource at run time (src/win_icon.rs).
+1 ICON "yplayer.ico"

@@ -1,0 +1,76 @@
+[package]
+name = "yplayer"
+version = "0.9.59"
+edition = "2021"
+description = "yPlayer - a Rust port of Vela Player 3 (Qt/QML + libVLC). Ontwerp: Juxtopposed"
+
+[[bin]]
+name = "yplayer"
+path = "src/main.rs"
+
+# the mpv experiment: a separate binary behind its own feature, so the normal build never sees it and the normal
+# tree is untouched. Step 1 is one file played through libmpv with the frames in an egui texture.
+[[bin]]
+name = "yplayer-mpv"
+path = "src/mpv_experiment/main.rs"
+required-features = ["mpv-experiment"]
+
+[features]
+# her icon as the exe's resource, the window icon and the app's own mark: on only when the mark is accepted
+default = ["icon"]
+# a throwaway Windows build with Record left open, for one measurement on her machine: off by default, so the
+# normal build keeps the refusal (docs/differences.md, Recording)
+rec-experiment = []
+icon = []
+# yPlayerRTL: the same program with an Arabic interface laid out right to left (src/i18n.rs). Off by default, so
+# the normal build is untouched.
+rtl = []
+# the libmpv experiment (src/mpv_experiment/): off by default and off in the normal build
+mpv-experiment = []
+
+[dependencies]
+# subsync.cpp:96-135 - the reference's own detector, Silero v6.2.0 through whisper.cpp's VAD API
+whisper-rs = { version = "0.16" }
+# Arabic shaping and bidi (src/shape.rs): epaint draws char by char, so the joining and the run order are worked
+# out here and handed to it as presentation-form codepoints; a Latin-only string never enters either crate
+rustybuzz = "0.20"
+# the glyph ids rustybuzz returns are rasterised straight into an atlas (src/glyph_mesh.rs): ab_glyph is the
+# rasteriser epaint already uses for its own atlas, so the faces are read the same way
+ab_glyph = "0.2"
+unicode-bidi = "0.3"
+ttf-parser = "0.25"
+# B (her choice, 24 December 2026): parley as an oracle - it decides where a paragraph breaks and we draw the lines
+# with our own shaper. `system` is off on purpose: parley may only see the face we register, so both systems measure
+# the same file. Not used by any shipped path yet; the measurement harness comes first.
+parley = { version = "0.14", default-features = false, features = ["std"] }
+# interface: pure Rust, no Qt, no QML
+eframe = { version = "0.32", default-features = false, features = ["glow", "default_fonts", "x11", "wayland"] }
+egui = "0.32"
+# the picture's colour work on the GPU (src/ui/video_shader.rs): egui's own glow backend, so the shader runs inside
+# the same paint pass as the rest of the interface and needs no second context
+egui_glow = "0.32"
+glow = "0.16"
+# the reference's own icons are SVG path data (qml/Icons.js): rasterised as they are
+resvg = "0.45"
+serde_json = "1"
+# the pictures ffmpeg writes for the cards (Card.qml .thumb): PNG and JPEG, read as they are
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+# libVLC is loaded at runtime, never linked (the reference does the same with dlopen/LoadLibrary)
+libloading = "0.8"
+# the reference's file dialogs (Main.qml: Open files…, Open folder…, Add media folder…)
+rfd = "0.15"
+# Channels.cpp:177-190 reads a channel list from a link: the reference uses QNetworkAccessManager with a
+# 30 s transfer timeout and the VLC user agent; ureq is the smallest client that does the same over rustls
+arboard = "3"
+ureq = { version = "2", default-features = false, features = ["tls", "gzip"] }
+# the window handle, for Windows 11's own rounded corners
+raw-window-handle = "0.6"
+zip = { version = "9.10.0", default-features = false, features = ["deflate"] }
+sha2 = "0.11.3"
+trash = "5.4.2"
+
+[profile.release]
+opt-level = 2
+lto = true
+codegen-units = 1
+strip = true

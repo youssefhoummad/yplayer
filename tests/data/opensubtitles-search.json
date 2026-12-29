@@ -1,0 +1,41 @@
+{
+  "total_count": 3,
+  "data": [
+    {
+      "id": "1",
+      "attributes": {
+        "language": "en",
+        "download_count": 48213,
+        "hearing_impaired": false,
+        "moviehash_match": true,
+        "release": "The.Movie.2019.1080p.WEB-DL.x264-GROUP",
+        "files": [{ "file_id": 900001, "file_name": "The.Movie.2019.1080p.WEB-DL.en.srt" }],
+        "feature_details": { "title": "The Movie", "year": 2019, "movie_name": "The Movie" }
+      }
+    },
+    {
+      "id": "2",
+      "attributes": {
+        "language": "ar",
+        "download_count": 1234,
+        "hearing_impaired": false,
+        "moviehash_match": false,
+        "release": "The.Movie.2019.720p.BluRay",
+        "files": [{ "file_id": 900002, "file_name": "The.Movie.2019.720p.ar.srt" }],
+        "feature_details": { "title": "The Movie", "year": 2019, "movie_name": "The Movie" }
+      }
+    },
+    {
+      "id": "3",
+      "attributes": {
+        "language": "fr",
+        "download_count": 87,
+        "hearing_impaired": true,
+        "moviehash_match": false,
+        "release": "",
+        "files": [{ "file_id": 900003, "file_name": "The.Movie.2019.fr.srt" }],
+        "feature_details": { "movie_name": "The Movie", "year": "2019" }
+      }
+    }
+  ]
+}
