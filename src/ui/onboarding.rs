@@ -86,7 +86,7 @@ fn button(ui: &mut Ui, theme: &Theme, rect: Rect, label: &str, primary: bool, id
     };
     ui.painter().rect_filled(rect, RADIUS, bg);
     if !primary {
-        ui.painter().rect_stroke(rect, RADIUS, egui::Stroke::new(1.0, theme.line), egui::StrokeKind::Inside);
+        ui.painter().rect_stroke(rect, RADIUS, egui::Stroke::new(1.0_f32, theme.line), egui::StrokeKind::Inside);
     }
     t::t(ui.painter(), rect.center(), Align2::CENTER_CENTER, label, 13.0, fg);
     let clicked = r.clicked();
@@ -229,7 +229,7 @@ pub fn show(ui: &mut Ui, cache: &mut IconCache, theme: &Theme, screen: Rect, ob:
                 let on = *code == lang_now;
                 let resp = ui.interact(r, egui::Id::new(("ob-lang", code)), Sense::click());
                 ui.painter().rect_filled(r, 10.0, if on { theme.accent_soft } else { theme.panel });
-                ui.painter().rect_stroke(r, 10.0, egui::Stroke::new(1.0, if on { theme.accent } else if resp.hovered() { theme.dim } else { theme.line }), egui::StrokeKind::Inside);
+                ui.painter().rect_stroke(r, 10.0, egui::Stroke::new(1.0_f32, if on { theme.accent } else if resp.hovered() { theme.dim } else { theme.line }), egui::StrokeKind::Inside);
                 t::t(ui.painter(), pos2(r.left() + 18.0, r.center().y), Align2::LEFT_CENTER, name, 15.0, if on { theme.text } else { theme.text2 });
                 t::t(ui.painter(), pos2(r.right() - 18.0, r.center().y), Align2::RIGHT_CENTER, &code.to_uppercase(), 11.0, if on { theme.accent } else { theme.muted });
                 if resp.double_clicked() {
@@ -267,7 +267,7 @@ pub fn show(ui: &mut Ui, cache: &mut IconCache, theme: &Theme, screen: Rect, ob:
                 Rect::from_min_size(pos2(x0, y), vec2(w - browse_w - 8.0, 32.0))
             };
             ui.painter().rect_filled(field, RADIUS, theme.panel);
-            ui.painter().rect_stroke(field, RADIUS, egui::Stroke::new(1.0, theme.line), egui::StrokeKind::Inside);
+            ui.painter().rect_stroke(field, RADIUS, egui::Stroke::new(1.0_f32, theme.line), egui::StrokeKind::Inside);
             let shown = if ob.folder.is_empty() { tr("No folder – add one later in Settings").to_string() } else { ob.folder.clone() };
             t::t_field(ui.painter(), field.shrink2(vec2(10.0, 0.0)), &shown, 13.0, if ob.folder.is_empty() { theme.dim } else { theme.text2 });
             let browse = if crate::i18n::rtl() {
@@ -292,7 +292,7 @@ pub fn show(ui: &mut Ui, cache: &mut IconCache, theme: &Theme, screen: Rect, ob:
             let bar = 110.0;
             let pv = Rect::from_min_max(pos2(screen.left() + 14.0, screen.top() + 14.0), pos2(screen.right() - 14.0, screen.bottom() - bar));
             ui.painter().rect_filled(pv, 8.0, theme.panel);
-            ui.painter().rect_stroke(pv, 8.0, egui::Stroke::new(1.0, theme.line), egui::StrokeKind::Inside);
+            ui.painter().rect_stroke(pv, 8.0, egui::Stroke::new(1.0_f32, theme.line), egui::StrokeKind::Inside);
             // pvTitle: the app's mark at its left, three window dots at its right
             let title = Rect::from_min_size(pv.min, vec2(pv.width(), 22.0));
             ui.painter().rect_filled(title, 8.0, theme.bg);
@@ -303,7 +303,7 @@ pub fn show(ui: &mut Ui, cache: &mut IconCache, theme: &Theme, screen: Rect, ob:
             for _ in 0..3 {
                 dx -= 8.0;
                 let r = Rect::from_min_size(pos2(dx, title.center().y - 4.0), vec2(8.0, 8.0));
-                ui.painter().rect_stroke(r, 2.0, egui::Stroke::new(1.0, theme.dim), egui::StrokeKind::Inside);
+                ui.painter().rect_stroke(r, 2.0, egui::Stroke::new(1.0_f32, theme.dim), egui::StrokeKind::Inside);
                 dx -= 6.0;
             }
             // .ob-pv-stage: a Column centred in it, the sentence then the three themes 36 apart
@@ -334,7 +334,7 @@ pub fn show(ui: &mut Ui, cache: &mut IconCache, theme: &Theme, screen: Rect, ob:
                 }
                 let chosen = if *key == "system" { theme_now == "auto" } else { *key == theme_now };
                 if chosen {
-                    ui.painter().rect_stroke(r.expand(7.0), 16.0, egui::Stroke::new(3.0, theme.accent), egui::StrokeKind::Outside);
+                    ui.painter().rect_stroke(r.expand(7.0), 16.0, egui::Stroke::new(3.0_f32, theme.accent), egui::StrokeKind::Outside);
                 }
                 t::t(ui.painter(), pos2(cx, r.bottom() + 10.0), Align2::CENTER_TOP, tr(name), 12.0, theme.muted);
                 if ui.interact(r, egui::Id::new(("ob-theme", key)), Sense::click()).clicked() {
@@ -395,7 +395,7 @@ pub fn show(ui: &mut Ui, cache: &mut IconCache, theme: &Theme, screen: Rect, ob:
                 let on = hex.eq_ignore_ascii_case(accent_now);
                 let resp = ui.interact(r, egui::Id::new(("ob-accent", hex)), Sense::click());
                 if on {
-                    ui.painter().circle_stroke(r.center(), 22.0, egui::Stroke::new(3.0, color(hex).gamma_multiply(0.45)));
+                    ui.painter().circle_stroke(r.center(), 22.0, egui::Stroke::new(3.0_f32, color(hex).gamma_multiply(0.45)));
                 }
                 ui.painter().circle_filled(r.center(), 15.0, color(hex).gamma_multiply(if on { 1.0 } else if resp.hovered() { 0.9 } else { 0.6 }));
                 if resp.clicked() {

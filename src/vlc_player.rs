@@ -429,7 +429,7 @@ pub fn decoder_counts() -> (i32, i32) {
 unsafe extern "C" fn vlc_log_cb(_data: *mut c_void, level: c_int, _ctx: *const c_void, fmt: *const c_char, ap: *mut c_void) {
     use std::sync::atomic::Ordering;
     if fmt.is_null() { return; }
-    let mut buf = [0i8; 1024];
+    let mut buf = [0 as c_char; 1024];
     let n = unsafe { vsnprintf(buf.as_mut_ptr(), buf.len(), fmt, ap) };
     if n <= 0 { return; }
     let text = unsafe { std::ffi::CStr::from_ptr(buf.as_ptr()) }.to_string_lossy().into_owned();
@@ -446,11 +446,6 @@ unsafe extern "C" fn vlc_log_cb(_data: *mut c_void, level: c_int, _ctx: *const c
         DECODER_DIED.fetch_add(1, Ordering::Relaxed);
     } else if text.contains("for hardware decoding") {
         HW_USED.fetch_add(1, Ordering::Relaxed);
-    }
-    // (the lines themselves only go to the log in a diagnostic run: libVLC is talkative, and this callback now runs
-    // on every launch)
-    if std::env::var("YPLAYER_VLC_LOG").is_ok() {
-        crate::log::line(&format!("vlc[{level}]: {text}"));
     }
 }
 type FnRelease = unsafe extern "C" fn(Instance);

@@ -1466,7 +1466,7 @@ fn slider(
                 .text_color(theme.text),
         );
         let border = if resp.has_focus() { theme.accent } else { theme.line };
-        ui.painter().rect_stroke(box_rect, 7.0, egui::Stroke::new(1.0, border), egui::StrokeKind::Inside);
+        ui.painter().rect_stroke(box_rect, 7.0, egui::Stroke::new(1.0_f32, border), egui::StrokeKind::Inside);
         let (enter, esc) = ui.input(|i| (i.key_pressed(egui::Key::Enter), i.key_pressed(egui::Key::Escape)));
         if enter {
             // Slider.qml commit(): parseFloat(text.replace(",", ".")), clamped to min..max

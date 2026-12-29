@@ -4308,7 +4308,8 @@ fn anim_step(cur: &mut f32, from: &mut f32, to: &mut f32, t0: &mut f64, target: 
     fn original_size(&mut self, ctx: &egui::Context) {
         let Some(player) = self.player.as_ref() else { return };
         let (vw, vh) = player.video_size();
-        if vw <= 0 || vh <= 0 {
+        // (u32: `<= 0` was always false, so a 0x0 picture walked past the guard)
+        if vw == 0 || vh == 0 {
             return;
         }
         // Main.qml:548-551: `fullscreen` and `maximised` windows first go back to normal, and the size is asked for

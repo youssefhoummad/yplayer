@@ -669,7 +669,7 @@ pub fn show(
         let t = ui.input(|i| i.time) as f64;
         let centre = rect.center();
         let r = 20.5;
-        ui.painter().circle_stroke(centre, r, egui::Stroke::new(3.0, Color32::from_rgba_unmultiplied(255, 255, 255, 0x22)));
+        ui.painter().circle_stroke(centre, r, egui::Stroke::new(3.0_f32, Color32::from_rgba_unmultiplied(255, 255, 255, 0x22)));
         let turn = (t / 0.8 * std::f64::consts::TAU) as f32;
         let start = -std::f32::consts::FRAC_PI_2 + turn;
         let mut points = Vec::new();

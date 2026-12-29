@@ -9,7 +9,7 @@
 set -e
 cd "$(dirname "$0")/.."
 export PATH="$HOME/.cargo/bin:/tmp/mw10/usr/bin:$PATH"
-export LIBCLANG_PATH=/home/sandbox/.local/lib/python3.10/site-packages/clang/native
+export LIBCLANG_PATH="${LIBCLANG_PATH:-$HOME/.local/lib/python3.10/site-packages/clang/native}"
 export CMAKE_TOOLCHAIN_FILE=/tmp/mingw.cmake
 export CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER=x86_64-w64-mingw32-gcc
 export CC_x86_64_pc_windows_gnu=x86_64-w64-mingw32-gcc

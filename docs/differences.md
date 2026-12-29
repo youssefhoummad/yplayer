@@ -1657,11 +1657,11 @@ app's log, state /tmp/ys21, the Controls page opened and three wheel notches ove
 Verified by hand on the packaged 0.8.81 (every capture reads v0.8.81 in its own title bar, window 1280x760 from the
 app's log, state /tmp/ys21):
 - snapshots-page.png: the Video page's Snapshots section, Format reading PNG and the Folder row showing
-  /home/sandbox/Pictures/yPlayer with Browse and Open.
+  ~/Pictures/yPlayer with Browse and Open.
 - snapshot-osd.png: after S over a playing file, "Snapshot saved" over the picture.
 - snapshot-saved.png is the file itself, copied out of the folder the app wrote it to:
   "a very long file name that reaches the edge of the panel row 0-04.png", 320x258, the clip's frame at 0:04; the
-  app's log reads `snapshot: /home/sandbox/Pictures/yPlayer/a very long file name that reaches the edge of the
+  app's log reads `snapshot: ~/Pictures/yPlayer/a very long file name that reaches the edge of the
   panel row 0-04.png saved`.
 
 ### 0.8.82: the preferred audio language (AudioPage.qml:23-26, Engine.qml:128-129, Subtitles.cpp langCodes)
@@ -2058,7 +2058,7 @@ app's log, state /tmp/ys22, library /tmp/lib5):
 
 ### 0.8.98: the design credit leaves the title bar, no console windows on Windows, the font scan off the main path
 
-- Her decision, in her words: «وحيد هاد الاسم من شريط العنوان، يبقى في about» - "Ontwerp: Juxtopposed" is gone from the
+- Her decision: "Ontwerp: Juxtopposed" is gone from the
   title bar. The centre now carries what the reference's own title bar carries (Main.qml:952-956): the playing file's
   name, or the app's name, plus the version, which stays for now so two builds are told apart in a screenshot. The
   credit is where the reference puts it, About → Credits → Design (AboutPage.qml:45), which this port already had in
@@ -5923,7 +5923,7 @@ the sidebar switches between the library and the queue and closes the labels, ex
 
 The REC badge (`PlayerView.qml:176-188`) is **still not drawn** (checked 28 December 2026: no "REC" in the drawing
 code), but the reason this note used to give is out of date - recording itself works (0.8.219 and since: `record: started,
-writing /home/sandbox/Videos/yPlayer/dyn30b.wav` in a 0.9.50 run). So the badge is a small piece on its own, not
+writing ~/Videos/yPlayer/dyn30b.wav` in a 0.9.50 run). So the badge is a small piece on its own, not
 something waiting for the feature: it draws while `player.recording` is true, in the reference's own shape.
 
 ### 0.8.369 - the arrow keys on a slider step on every press
